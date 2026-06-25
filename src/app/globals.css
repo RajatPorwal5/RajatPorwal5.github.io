@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-surface: #060b14;
+  --color-surface-raised: #0c1220;
+  --color-surface-overlay: #131c2e;
+  --color-surface-glass: rgba(12, 18, 32, 0.72);
+  --color-border: #1e2d45;
+  --color-border-subtle: #162033;
+  --color-border-glow: rgba(34, 211, 238, 0.22);
+  --color-text: #eef2f7;
+  --color-text-muted: #8b9cb3;
+  --color-accent: #22d3ee;
+  --color-accent-dim: #0891b2;
+  --color-accent-glow: rgba(34, 211, 238, 0.14);
+  --color-success: #34d399;
+  --color-success-dim: rgba(52, 211, 153, 0.12);
+  --color-warm: #fbbf24;
+  --color-violet: #a78bfa;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-surface text-text antialiased;
+    background-image:
+      radial-gradient(ellipse 90% 60% at 50% -30%, var(--color-accent-glow), transparent 55%),
+      radial-gradient(ellipse 50% 40% at 100% 10%, rgba(167, 139, 250, 0.06), transparent),
+      radial-gradient(ellipse 40% 30% at 0% 80%, rgba(52, 211, 153, 0.05), transparent);
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-surface);
+  }
+}
+
+@layer utilities {
+  .section-label {
+    @apply font-mono text-xs uppercase tracking-[0.22em] text-accent;
+  }
+
+  .section-shell {
+    @apply relative border-t border-border-subtle/80 px-6 py-24;
+  }
+
+  .section-shell::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(34, 211, 238, 0.03), transparent 120px);
+    pointer-events: none;
+  }
+
+  .card {
+    @apply rounded-2xl border border-border/80 bg-surface-raised/50 backdrop-blur-md;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.04),
+      0 4px 24px rgba(0, 0, 0, 0.18);
+  }
+
+  .card-hover {
+    @apply transition-all duration-300;
+  }
+
+  .card-hover:hover {
+    border-color: var(--color-border-glow);
+    background: rgba(19, 28, 46, 0.85);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 8px 32px rgba(6, 182, 212, 0.08);
+    transform: translateY(-2px);
+  }
+
+  .glass-panel {
+    @apply rounded-2xl border border-border/60 bg-surface-glass backdrop-blur-xl;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .terminal-bar {
+    @apply flex items-center gap-2 border-b border-border/60 px-4 py-2.5;
+  }
+
+  .terminal-dot {
+    @apply h-2.5 w-2.5 rounded-full;
+  }
+
+  .status-pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider;
+  }
+
+  .status-pill--live {
+    @apply border-success/30 bg-success-dim text-success;
+  }
+
+  .k8s-label {
+    @apply rounded-md border border-border/70 bg-surface px-2 py-0.5 font-mono text-[10px] text-text-muted;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-accent via-cyan-200 to-violet bg-clip-text text-transparent;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-surface transition;
+    box-shadow: 0 0 24px rgba(34, 211, 238, 0.25);
+  }
+
+  .btn-primary:hover {
+    @apply bg-accent-dim;
+    box-shadow: 0 0 32px rgba(34, 211, 238, 0.35);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-xl border border-border/80 bg-surface-raised/40 px-6 py-3 text-sm font-semibold text-text backdrop-blur-sm transition;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--color-border-glow);
+    @apply bg-surface-overlay/80;
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34, 211, 238, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 20%, transparent 75%);
+  }
+
+  .pulse-dot {
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.5); }
+    50% { opacity: 0.85; box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-fade-up {
+    animation: fade-up 0.7s ease-out both;
+  }
+}
