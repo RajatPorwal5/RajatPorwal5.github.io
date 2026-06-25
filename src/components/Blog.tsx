@@ -31,7 +31,9 @@ export function Blog() {
             <article key={post.title} className="card card-hover group flex flex-col overflow-hidden">
               <div className="flex items-center justify-between border-b border-border/40 bg-surface-overlay/30 px-5 py-3">
                 <span className="font-mono text-[10px] text-text-muted">{post.date}</span>
-                {post.external && <span className="k8s-label">medium</span>}
+                {post.external && (
+                  <span className="k8s-label">{post.platform ?? "medium"}</span>
+                )}
               </div>
               <div className="flex flex-1 flex-col p-6">
                 <h3 className="text-lg font-semibold text-text transition group-hover:text-accent">

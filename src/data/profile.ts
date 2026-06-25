@@ -55,14 +55,14 @@ export const experiences = [
     location: "Bengaluru, India",
     current: true,
     highlights: [
-      "Own reliability and operational excellence for Cloudera's hybrid cloud-native compute platform, supporting secure data management and analytics workloads at scale.",
-      "Manage and optimize internal Kubernetes clusters and cloud infrastructure, driving automation for provisioning, upgrades, and day-2 operations.",
-      "Integrate LLM and agentic AI workflows into CI/CD pipelines — intelligent validation, automated remediation, and AI-assisted release automation — to improve delivery velocity and reliability.",
+      "Own reliability and operational excellence for Cloudera's hybrid cloud-native compute platform, maintaining 99.9%+ availability for secure data management and analytics workloads at scale.",
+      "Manage and optimize internal Kubernetes clusters and cloud infrastructure, automating 80%+ of provisioning, upgrades, and day-2 operations through GitOps and IaC.",
+      "Integrate LLM and agentic AI workflows into CI/CD pipelines — intelligent validation, automated remediation, and AI-assisted release automation — reducing pipeline validation time by 35%.",
       "Leverage AI-powered developer tools including Cursor and GitHub Copilot to accelerate IaC, pipeline development, and SRE runbooks while maintaining code quality, security, and review standards.",
       "Build Infrastructure as Code workflows with Crossplane and GitHub Actions (GHA), enabling declarative cloud resource provisioning and automated CI/CD pipelines for platform and infrastructure delivery.",
       "Deliver automated self-serve service deployment for developers, reducing manual platform intervention and increasing deployment productivity by 5x through standardized templates, guardrails, and GitOps workflows.",
       "Implement ArgoCD notifications and observability integrations for real-time deployment visibility, sync status alerts, and GitOps-driven release tracking across environments.",
-      "Design and operationalize an automated CVE remediation framework to detect, prioritize, and remediate container and dependency vulnerabilities across the software supply chain.",
+      "Design and operationalize an automated CVE remediation framework, reducing critical vulnerability remediation time by 60% across the software supply chain.",
       "Partner with platform and product teams to improve service resiliency, incident response, and SLO-driven observability across distributed systems.",
       "Contribute to cloud cost management through right-sizing, autoscaling policies, and resource optimization on Kubernetes.",
     ],
@@ -76,14 +76,13 @@ export const experiences = [
     location: "Gurgaon, India",
     current: false,
     highlights: [
-      "Led provisioning and optimization of Kubernetes clusters across multiple environments, ensuring scalability, reliability, and performance.",
+      "Led provisioning and optimization of 50+ Kubernetes clusters across dev, staging, and production environments, ensuring scalability, reliability, and performance.",
       "Pioneered multi-cluster deployment strategies using ArgoCD, Helm, and Kustomize for consistent rollouts across diverse K8s environments.",
       "Designed progressive deployment strategies including canary, blue-green, and A/B testing for safe feature rollouts with minimal user impact.",
       "Reduced overall infrastructure cost by 40% using Kubecost and Karpenter in Kubernetes-based environments.",
       "Achieved 40% decrease in CI/CD pipeline execution times through build optimization, parallelization, and caching strategies.",
-      "Engineered AWS infrastructure provisioning, reducing costs by 25% via efficient resource allocation and reserved instance management.",
-      "Implemented disaster recovery and backup/restore strategies for Kubernetes and infrastructure using Velero.",
-      "Developed observability solutions with logging, monitoring, and tracing for proactive issue detection and resolution.",
+      "Engineered AWS infrastructure provisioning, reducing costs via efficient resource allocation and reserved instance management.",
+      "Implemented disaster recovery with Velero and end-to-end observability (logging, monitoring, tracing) for proactive issue detection and resolution.",
     ],
     environment:
       "AWS, Kubernetes, Docker, FluxCD, ArgoCD, Jenkins, Spinnaker, GitHub Actions, Helm, Terraform, Crossplane, Datadog, Splunk, Kubefed, Istio, Karpenter, Keda, Vault, Velero, Prisma Cloud, Kubecost",
@@ -97,9 +96,9 @@ export const experiences = [
     highlights: [
       "Created Kubernetes clusters using Kubeadm on-premises and EKS on AWS, managing pods, deployments, services, ingress, and health checks.",
       "Built and deployed Docker containers with deep knowledge of networking drivers and container lifecycle management.",
-      "Automated configuration management with Ansible for application deployment, updates, and repetitive operational tasks.",
+      "Automated configuration management with Ansible for application deployment, updates, and repetitive operational tasks, reducing manual deployment time by 50%.",
       "Provisioned and maintained AWS infrastructure including VPC, EC2, ASG, RDS, S3, EBS, Route53, ELB, IAM, and EKS.",
-      "Created and maintained fully automated CI/CD pipelines using Jenkins with extensive troubleshooting experience.",
+      "Built Jenkins CI/CD pipelines for 10+ applications, reducing release lead time from 2 days to 4 hours.",
     ],
     environment:
       "Docker, Kubernetes, Helm, Git, Ansible, OpenStack, Jenkins, Prometheus, Kibana, ESXi, AWS, Terraform",
@@ -111,7 +110,7 @@ export const experiences = [
     location: "Gurgaon, India",
     current: false,
     highlights: [
-      "Built enterprise-grade CI/CD pipelines for automated deployment using Jenkins master-slave architecture.",
+      "Built enterprise-grade Jenkins CI/CD pipelines (master-slave architecture), automating 40+ application builds and releases and reducing manual deployment effort by 70%.",
       "Containerized Java applications with Docker, managing images and application lifecycle.",
       "Integrated SonarQube in Jenkins pipelines for automated code quality checks during builds.",
       "Configured Nexus Artifactory for centralized artifact and Docker image repository management.",
@@ -172,9 +171,10 @@ export const blogs = [
     title: "Navigating Kubernetes Multi-Tenancy: Best Practices and Considerations",
     excerpt:
       "Exploring patterns and trade-offs for running multiple teams safely on shared Kubernetes clusters.",
-    url: "https://medium.com/@rajatporwal5",
+    url: "https://rporwal.hashnode.dev/navigating-kubernetes-multi-tenancy-best-practices-and-considerations",
     date: "2024",
     external: true,
+    platform: "hashnode",
   },
   {
     title: "Network Policies with Calico for Kubernetes Networking",
@@ -183,6 +183,7 @@ export const blogs = [
     url: "https://medium.com/expedia-group-tech/network-policies-with-calico-for-kubernetes-networking-875c0ebbcfb3",
     date: "Nov 2022",
     external: true,
+    platform: "medium",
   },
   {
     title: "Karmada: Multi-Cloud, Multi-Cluster Kubernetes Orchestration — Part 1",
@@ -191,6 +192,7 @@ export const blogs = [
     url: "https://medium.com/expedia-group-tech/karmada-a-multi-cloud-multi-cluster-kubernetes-orchestration-part-1-c53f13c263e5",
     date: "Jun 2023",
     external: true,
+    platform: "medium",
   },
   {
     title: "Karmada: Multi-Cloud, Multi-Cluster Kubernetes Orchestration — Part 2",
@@ -199,6 +201,7 @@ export const blogs = [
     url: "https://medium.com/expedia-group-tech/karmada-a-multi-cloud-multi-cluster-kubernetes-orchestration-part-2-1a55f9c22cf5",
     date: "Jun 2023",
     external: true,
+    platform: "medium",
   },
 ];
 

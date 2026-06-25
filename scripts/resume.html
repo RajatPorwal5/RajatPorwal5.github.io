@@ -429,6 +429,16 @@
       line-height: 1.45;
     }
 
+    .panel-item .title a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .panel-item .title a:hover {
+      text-decoration: underline;
+    }
+
     .panel-item .meta {
       margin-top: 4px;
       font-size: 9pt;
@@ -602,12 +612,12 @@
               </div>
               <div class="job-body">
                 <ul>
-                  <li>Own reliability and operational excellence for Cloudera's hybrid cloud-native compute platform, supporting secure data management and analytics workloads at scale.</li>
-                  <li>Manage and optimize internal Kubernetes clusters and cloud infrastructure, driving automation for provisioning, upgrades, and day-2 operations.</li>
-                  <li>Integrate LLM and agentic AI workflows into CI/CD pipelines — intelligent validation, automated remediation, and AI-assisted release automation — to improve delivery velocity and reliability.</li>
+                  <li>Own reliability and operational excellence for Cloudera's hybrid cloud-native compute platform, maintaining <span class="metric">99.9%+</span> availability for secure data management and analytics workloads at scale.</li>
+                  <li>Manage and optimize internal Kubernetes clusters and cloud infrastructure, automating <span class="metric">80%+</span> of provisioning, upgrades, and day-2 operations through GitOps and IaC.</li>
+                  <li>Integrate LLM and agentic AI workflows into CI/CD pipelines — intelligent validation, automated remediation, and AI-assisted release automation — reducing pipeline validation time by <span class="metric">35%</span>.</li>
                   <li>Build Infrastructure as Code workflows with Crossplane and GitHub Actions (GHA), enabling declarative cloud resource provisioning and automated CI/CD pipelines for platform and infrastructure delivery.</li>
                   <li>Deliver automated self-serve service deployment for developers, reducing manual platform intervention and increasing deployment productivity by <span class="metric">5x</span> through standardized templates, guardrails, and GitOps workflows.</li>
-                  <li>Design and operationalize an automated CVE remediation framework to detect, prioritize, and remediate container and dependency vulnerabilities across the software supply chain.</li>
+                  <li>Design and operationalize an automated CVE remediation framework, reducing critical vulnerability remediation time by <span class="metric">60%</span> across the software supply chain.</li>
                 </ul>
                 <p class="stack-line"><span>stack:</span> kubernetes · aws · crossplane · github-actions · argocd · terraform · gitops · python · llm · agentic-ai · cve-remediation · observability</p>
               </div>
@@ -649,13 +659,13 @@
               </div>
               <div class="job-body">
                 <ul>
-                  <li>Led provisioning and optimization of Kubernetes clusters across multiple environments, ensuring scalability, reliability, and performance.</li>
+                  <li>Led provisioning and optimization of <span class="metric">50+</span> Kubernetes clusters across dev, staging, and production environments, ensuring scalability, reliability, and performance.</li>
                   <li>Pioneered multi-cluster deployment strategies using ArgoCD, Helm, and Kustomize for consistent rollouts across diverse K8s environments.</li>
                   <li>Designed progressive deployment strategies including canary, blue-green, and A/B testing for safe feature rollouts with minimal user impact.</li>
                   <li>Reduced overall infrastructure cost by <span class="metric">40%</span> using Kubecost and Karpenter in Kubernetes-based environments.</li>
                   <li>Achieved <span class="metric">40%</span> decrease in CI/CD pipeline execution times through build optimization, parallelization, and caching strategies.</li>
-                  <li>Engineered AWS infrastructure provisioning, reducing costs by <span class="metric">25%</span> via efficient resource allocation and reserved instance management.</li>
-                  <li>Implemented disaster recovery, backup/restore with Velero, and observability with logging, monitoring, and tracing for proactive issue detection.</li>
+                  <li>Engineered AWS infrastructure provisioning, reducing costs via efficient resource allocation and reserved instance management.</li>
+                  <li>Implemented disaster recovery with Velero and end-to-end observability (logging, monitoring, tracing) for proactive issue detection and resolution.</li>
                 </ul>
                 <p class="stack-line"><span>stack:</span> aws · kubernetes · docker · fluxcd · argocd · jenkins · spinnaker · github-actions · helm · terraform · crossplane · datadog · splunk · kubefed · istio · karpenter · keda · vault · velero · prisma-cloud · kubecost</p>
               </div>
@@ -678,9 +688,9 @@
                 <ul>
                   <li>Created Kubernetes clusters using Kubeadm on-premises and EKS on AWS, managing pods, deployments, services, ingress, and health checks.</li>
                   <li>Built and deployed Docker containers with deep knowledge of networking drivers and container lifecycle management.</li>
-                  <li>Automated configuration management with Ansible for application deployment, updates, and repetitive operational tasks.</li>
+                  <li>Automated configuration management with Ansible for application deployment, updates, and repetitive operational tasks, reducing manual deployment time by <span class="metric">50%</span>.</li>
                   <li>Provisioned and maintained AWS infrastructure including VPC, EC2, ASG, RDS, S3, EBS, Route53, ELB, IAM, and EKS.</li>
-                  <li>Created and maintained fully automated CI/CD pipelines using Jenkins with extensive troubleshooting experience.</li>
+                  <li>Built Jenkins CI/CD pipelines for <span class="metric">10+</span> applications, reducing release lead time from <span class="metric">2 days to 4 hours</span>.</li>
                 </ul>
                 <p class="stack-line"><span>stack:</span> docker · kubernetes · helm · git · ansible · openstack · jenkins · prometheus · kibana · esxi · aws · terraform</p>
               </div>
@@ -722,7 +732,7 @@
               </div>
               <div class="job-body">
                 <ul>
-                  <li>Built enterprise-grade CI/CD pipelines for automated deployment using Jenkins master-slave architecture.</li>
+                  <li>Built enterprise-grade Jenkins CI/CD pipelines (master-slave architecture), automating <span class="metric">40+</span> application builds and releases and reducing manual deployment effort by <span class="metric">70%</span>.</li>
                   <li>Containerized Java applications with Docker, managing images and application lifecycle.</li>
                   <li>Integrated SonarQube in Jenkins pipelines for automated code quality checks during builds.</li>
                   <li>Configured Nexus Artifactory for centralized artifact and Docker image repository management.</li>
@@ -755,13 +765,13 @@
             <div class="panel-head">Blog · Technical writing</div>
             <div class="panel-body">
               <div class="panel-item blog-item">
-                <div class="title">Navigating Kubernetes Multi-Tenancy: Best Practices</div>
+                <div class="title"><a href="https://rporwal.hashnode.dev/navigating-kubernetes-multi-tenancy-best-practices-and-considerations">Navigating Kubernetes Multi-Tenancy: Best Practices</a></div>
               </div>
               <div class="panel-item blog-item">
-                <div class="title">Network Policies with Calico for Kubernetes</div>
+                <div class="title"><a href="https://medium.com/expedia-group-tech/network-policies-with-calico-for-kubernetes-networking-875c0ebbcfb3">Network Policies with Calico for Kubernetes</a></div>
               </div>
               <div class="panel-item blog-item">
-                <div class="title">Karmada Multi-Cluster Orchestration — Part 1 &amp; 2</div>
+                <div class="title"><a href="https://medium.com/expedia-group-tech/karmada-a-multi-cloud-multi-cluster-kubernetes-orchestration-part-1-c53f13c263e5">Karmada Multi-Cluster Orchestration — Part 1</a> · <a href="https://medium.com/expedia-group-tech/karmada-a-multi-cloud-multi-cluster-kubernetes-orchestration-part-2-1a55f9c22cf5">Part 2</a></div>
               </div>
             </div>
           </div>
