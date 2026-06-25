@@ -74,7 +74,10 @@ git push -u origin main
 ## Customization
 
 - **Profile data**: Edit `src/data/profile.ts` to update experience, skills, blogs, etc.
-- **Resume PDF**: Edit `scripts/resume.html`, then run `npm run resume:pdf` to regenerate `public/resume/RajatP_Devops.pdf`
+- **Resume PDF**: Edit `scripts/resume.html`, then run `npm run resume:pdf` to regenerate both PDFs:
+  - `public/resume/RajatP_Devops.pdf` — light body + dark header (site download)
+  - `scripts/resume/RajatP_Devops_Dark.pdf` — full dark theme (repo only, not deployed)
+  - Use `npm run resume:pdf:light` or `npm run resume:pdf:dark` to rebuild one variant
 - **Styling**: Theme colors are defined in `src/app/globals.css`
 
 ## Project Structure
@@ -85,5 +88,7 @@ src/
 ├── components/    # UI sections (Hero, Experience, Blog, etc.)
 └── data/          # Profile content (single source of truth)
 public/
-└── resume/        # Downloadable resume PDF
+└── resume/        # Light resume PDF (linked from the site)
+scripts/
+└── resume/        # Dark resume PDF (repo only)
 ```

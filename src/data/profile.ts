@@ -11,7 +11,7 @@ export const profile = {
   linkedin: "https://linkedin.com/in/rporwal5/",
   medium: "https://medium.com/@rajatporwal5",
   avatarImage: `${basePath}/images/rajat-porwal.jpg`,
-  resumePath: `${basePath}/resume/RajatP_Devops.pdf`,
+  resumePath: `${basePath}/resume/RajatP_Devops.pdf`, // light theme (public download)
   summary:
     "10+ years experienced DevOps and Site Reliability Engineer proficient in containerization, Kubernetes, AWS cloud, monitoring, and infrastructure provisioning. CNCF speaker at KubeCon, with deep expertise in multi-cluster GitOps, progressive delivery, cloud cost optimization, and AI-augmented platform engineering. Passionate about driving automation, improving system reliability, and sharing knowledge through talks and technical writing.",
 };

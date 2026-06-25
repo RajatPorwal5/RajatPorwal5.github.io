@@ -4,7 +4,8 @@ set -euo pipefail
 scriptDir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 projectRoot="$(cd "${scriptDir}/.." && pwd)"
 htmlFile="${scriptDir}/resume.html"
-outputFile="${projectRoot}/public/resume/RajatP_Devops.pdf"
+resumeOutputDir="${projectRoot}/public/resume"
+darkResumeOutputDir="${scriptDir}/resume"
 
 chromePaths=(
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -26,15 +27,53 @@ if [[ -z "${chromeBin}" ]]; then
   exit 1
 fi
 
-mkdir -p "$(dirname "${outputFile}")"
+mkdir -p "${resumeOutputDir}" "${darkResumeOutputDir}"
 
-"${chromeBin}" \
-  --headless=new \
-  --disable-gpu \
-  --no-sandbox \
-  --virtual-time-budget=5000 \
-  --print-to-pdf="${outputFile}" \
-  --no-pdf-header-footer \
-  "file://${htmlFile}"
+photoSource="${scriptDir}/images/rajat-porwal.jpg"
+photoOptimized="${scriptDir}/images/rajat-porwal-pdf.jpg"
 
-echo "Generated ${outputFile}"
+if [[ -f "${photoSource}" ]]; then
+  if [[ ! -f "${photoOptimized}" ]] || [[ "${photoSource}" -nt "${photoOptimized}" ]]; then
+    sips -s format jpeg -s formatOptions 75 -Z 240 "${photoSource}" --out "${photoOptimized}" >/dev/null
+  fi
+fi
+
+generateResumePdf() {
+  local theme="$1"
+  local outputFile="$2"
+  local tempHtml
+
+  tempHtml="$(mktemp "${scriptDir}/.resume-${theme}.XXXXXX.html")"
+  sed "s/data-theme=\"light\"/data-theme=\"${theme}\"/" "${htmlFile}" > "${tempHtml}"
+
+  "${chromeBin}" \
+    --headless=new \
+    --disable-gpu \
+    --no-sandbox \
+    --virtual-time-budget=5000 \
+    --print-to-pdf="${outputFile}" \
+    --no-pdf-header-footer \
+    "file://${tempHtml}"
+
+  rm -f "${tempHtml}"
+  echo "Generated ${outputFile}"
+}
+
+requestedTheme="${1:-all}"
+
+case "${requestedTheme}" in
+  light)
+    generateResumePdf light "${resumeOutputDir}/RajatP_Devops.pdf"
+    ;;
+  dark)
+    generateResumePdf dark "${darkResumeOutputDir}/RajatP_Devops_Dark.pdf"
+    ;;
+  all)
+    generateResumePdf light "${resumeOutputDir}/RajatP_Devops.pdf"
+    generateResumePdf dark "${darkResumeOutputDir}/RajatP_Devops_Dark.pdf"
+    ;;
+  *)
+    echo "Error: Unknown theme '${requestedTheme}'. Use light, dark, or omit for both." >&2
+    exit 1
+    ;;
+esac

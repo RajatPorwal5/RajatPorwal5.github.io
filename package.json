@@ -12,7 +12,9 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "typecheck": "tsc --noEmit",
-    "resume:pdf": "bash scripts/generate-resume-pdf.sh"
+    "resume:pdf": "bash scripts/generate-resume-pdf.sh",
+    "resume:pdf:light": "bash scripts/generate-resume-pdf.sh light",
+    "resume:pdf:dark": "bash scripts/generate-resume-pdf.sh dark"
   },
   "dependencies": {
     "next": "^16.2.9",

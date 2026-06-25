@@ -1,28 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rajat Porwal — Resume</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --surface: #060b14;
-      --surface-raised: #0c1220;
-      --surface-overlay: #131c2e;
-      --border: #1e2d45;
-      --border-subtle: #162033;
+    html[data-theme="light"] {
+      --surface: #f1f5f9;
+      --surface-raised: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --accent: #0e7490;
+      --accent-dim: #155e75;
+      --success: #059669;
+      --warm: #b45309;
+      --header-bg: #111827;
+      --header-surface: #0a0f18;
+      --header-border: #243044;
+      --header-text: #eef2f7;
+      --header-text-muted: #94a3b8;
+      --header-accent: #22d3ee;
+      --header-accent-dim: #0891b2;
+    }
+
+    html[data-theme="dark"] {
+      --surface: #0a0f18;
+      --surface-raised: #111827;
+      --border: #243044;
       --text: #eef2f7;
-      --text-muted: #8b9cb3;
+      --text-muted: #94a3b8;
       --accent: #22d3ee;
       --accent-dim: #0891b2;
-      --accent-glow: rgba(34, 211, 238, 0.14);
       --success: #34d399;
-      --success-dim: rgba(52, 211, 153, 0.12);
       --warm: #fbbf24;
-      --radius: 12px;
+      --header-bg: #111827;
+      --header-surface: #0a0f18;
+      --header-border: #243044;
+      --header-text: #eef2f7;
+      --header-text-muted: #94a3b8;
+      --header-accent: #22d3ee;
+      --header-accent-dim: #0891b2;
     }
 
     @page { size: A4; margin: 0; }
@@ -30,9 +48,9 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-      font-size: 9.5pt;
-      line-height: 1.55;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 11.5pt;
+      line-height: 1.6;
       color: var(--text-muted);
       background: var(--surface);
       -webkit-print-color-adjust: exact;
@@ -42,13 +60,10 @@
     .page {
       width: 210mm;
       background: var(--surface);
-      background-image:
-        radial-gradient(ellipse 90% 50% at 50% -10%, var(--accent-glow), transparent 55%),
-        linear-gradient(rgba(34, 211, 238, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(34, 211, 238, 0.025) 1px, transparent 1px);
-      background-size: auto, 32px 32px, 32px 32px;
       page-break-after: always;
       break-after: page;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
 
     .page:last-child {
@@ -56,81 +71,64 @@
       break-after: auto;
     }
 
-    /* ── Hero header ── */
     .hero {
-      padding: 22px 36px 18px;
-      border-bottom: 1px solid var(--border);
-      background: linear-gradient(180deg, rgba(19, 28, 46, 0.95) 0%, var(--surface) 100%);
-      position: relative;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset-inline: 36px;
-      bottom: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
-      opacity: 0.35;
+      padding: 20px 40px 12px;
+      border-bottom: 1px solid var(--header-border);
+      background: var(--header-bg);
     }
 
     .hero-grid {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
     }
 
     .hero-label {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 7.5pt;
-      font-weight: 500;
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 9.5pt;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.22em;
-      color: var(--accent);
+      letter-spacing: 0.14em;
+      color: var(--header-accent);
       margin-bottom: 8px;
     }
 
     .hero h1 {
-      font-size: 26pt;
+      font-size: 27pt;
       font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.05;
-      color: var(--text);
+      line-height: 1.1;
+      color: var(--header-text);
     }
 
     .hero .title {
       margin-top: 6px;
-      font-size: 12pt;
+      font-size: 13pt;
       font-weight: 600;
-      background: linear-gradient(90deg, var(--accent), #a5f3fc);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--header-accent);
     }
 
     .hero .tagline {
-      margin-top: 10px;
-      max-width: 400px;
-      font-size: 9.5pt;
+      margin-top: 8px;
+      max-width: 440px;
+      font-size: 10.5pt;
       line-height: 1.5;
-      color: var(--text-muted);
+      color: var(--header-text-muted);
     }
 
     .photo-wrap {
       flex-shrink: 0;
-      padding: 4px;
-      border-radius: 18px;
-      border: 1px solid rgba(34, 211, 238, 0.25);
-      background: var(--surface-raised);
-      box-shadow: 0 12px 40px rgba(6, 182, 212, 0.12);
+      padding: 3px;
+      border-radius: 12px;
+      border: 1px solid var(--header-border);
+      background: var(--header-surface);
     }
 
     .photo {
       display: block;
-      width: 84px;
-      height: 84px;
-      border-radius: 14px;
+      width: 118px;
+      height: 118px;
+      border-radius: 9px;
       object-fit: cover;
       object-position: top center;
     }
@@ -140,398 +138,311 @@
       flex-wrap: nowrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border-subtle);
+      gap: 0 4px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--header-border);
+      font-size: 8.25pt;
+      line-height: 1.4;
       white-space: nowrap;
     }
 
-    .contact-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 8pt;
-      color: var(--text-muted);
-    }
-
-    .contact-item svg {
-      width: 10px;
-      height: 10px;
-      stroke: var(--accent);
-      fill: none;
-      stroke-width: 2;
+    .contact-sep {
+      color: var(--header-accent-dim);
+      opacity: 0.7;
       flex-shrink: 0;
     }
 
-    .contact-sep { color: var(--border); font-size: 8pt; }
-
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .badge-live {
+    .contact-part {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 7pt;
+      gap: 4px;
+      color: var(--header-text-muted);
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .contact-part.primary {
+      color: var(--header-text);
       font-weight: 500;
+    }
+
+    .contact-part.link {
+      color: var(--header-accent);
+    }
+
+    .contact-icon {
+      width: 9px;
+      height: 9px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .page-first .hero-label {
+      display: none;
+    }
+
+    .page-first .hero .title {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-weight: 600;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--success);
-      background: var(--success-dim);
-      border: 1px solid rgba(52, 211, 153, 0.3);
     }
 
-    .badge-live::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--success);
-    }
+    .content { padding: 18px 40px 22px; }
 
-    .k8s-label {
-      display: inline-block;
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 7pt;
-      color: var(--text-muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-    }
-
-    /* ── Content ── */
-    .content { padding: 24px 36px 28px; }
-
-    .section { margin-bottom: 20px; }
+    .section { margin-bottom: 16px; }
     .section:last-child { margin-bottom: 0; }
 
     .section-head {
-      margin-bottom: 12px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .section-label {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 7.5pt;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.22em;
-      color: var(--accent);
-    }
-
-    .section-label::after {
-      content: "";
-      flex: 1;
-      max-width: 48px;
-      height: 1px;
-      background: linear-gradient(90deg, rgba(34, 211, 238, 0.5), transparent);
-    }
-
-    .section-title {
-      margin-top: 4px;
-      font-size: 13pt;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: -0.02em;
-    }
-
-    .card {
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      background: rgba(12, 18, 32, 0.65);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-    }
-
-    .summary-card {
-      padding: 16px 18px;
-      font-size: 9.5pt;
-      line-height: 1.58;
-      color: var(--text-muted);
-    }
-
-    .summary-card strong { color: var(--text); font-weight: 600; }
-
-    /* ── Skills ── */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 10px;
-    }
-
-    .skill-card { overflow: hidden; }
-
-    .skill-card-head {
-      padding: 8px 14px;
-      border-bottom: 1px solid var(--border-subtle);
-      background: rgba(19, 28, 46, 0.5);
-      font-family: "JetBrains Mono", monospace;
-      font-size: 7pt;
-      font-weight: 500;
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 9pt;
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.12em;
       color: var(--accent);
     }
 
-    .skill-card-body {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 12px 14px;
+    .section-label::after {
+      content: " //";
+      color: var(--border);
+      letter-spacing: 0;
     }
 
-    .skill-tag {
-      padding: 4px 10px;
+    .section-title {
+      font-size: 14pt;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card {
       border-radius: 8px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 7.5pt;
-      color: var(--text-muted);
-      background: rgba(6, 11, 20, 0.8);
       border: 1px solid var(--border);
-    }
-
-    .skill-tag.primary {
-      color: var(--accent);
-      border-color: rgba(34, 211, 238, 0.3);
-      background: rgba(34, 211, 238, 0.06);
-    }
-
-    .skill-card-wide { grid-column: 1 / -1; }
-
-    /* ── Page 2 bar ── */
-    .page-bar {
-      padding: 14px 36px;
-      border-bottom: 1px solid var(--border);
       background: var(--surface-raised);
+    }
+
+    .card-accent {
+      border-left: 3px solid var(--accent);
+    }
+
+    .summary-card {
+      padding: 12px 14px;
+      font-size: 10.5pt;
+      line-height: 1.55;
+    }
+
+    .summary-card strong { color: var(--text); font-weight: 600; }
+
+    .skills-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .skills-col {
+      padding: 10px 12px;
+    }
+
+    .skills-col:first-child {
+      border-right: 1px solid var(--border);
+    }
+
+    .skill-group {
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      gap: 6px;
+      margin-bottom: 4px;
+      align-items: baseline;
+    }
+
+    .skill-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-category {
+      display: block;
+      margin-bottom: 0;
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 9pt;
+      line-height: 1.35;
+    }
+
+    .skill-list {
+      display: block;
+      font-size: 9.75pt;
+      line-height: 1.48;
+      color: var(--text-muted);
+    }
+
+    .page-bar {
+      padding: 12px 40px;
+      border-bottom: 1px solid var(--header-border);
+      background: var(--header-bg);
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
     .page-bar .name {
-      font-size: 12pt;
+      font-size: 14pt;
       font-weight: 700;
-      color: var(--text);
+      color: var(--header-text);
     }
 
     .page-bar .sub {
-      margin-top: 2px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 7.5pt;
-      color: var(--accent);
+      margin-top: 4px;
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 9pt;
+      color: var(--header-accent);
     }
 
     .page-bar .meta {
-      font-size: 8pt;
-      color: var(--text-muted);
+      font-size: 10pt;
+      color: var(--header-text-muted);
       text-align: right;
     }
 
-    /* ── Experience ── */
-    .timeline { position: relative; padding-left: 22px; }
+    .timeline { padding-left: 18px; border-left: 2px solid var(--border); }
 
-    .timeline::before {
-      content: "";
-      position: absolute;
-      left: 5px;
-      top: 10px;
-      bottom: 10px;
-      width: 1px;
-      background: linear-gradient(180deg, rgba(34, 211, 238, 0.4), var(--border), transparent);
-    }
-
-    .job { position: relative; margin-bottom: 16px; }
+    .job { margin-bottom: 12px; }
     .job:last-child { margin-bottom: 0; }
-
-    .job-dot {
-      position: absolute;
-      left: -22px;
-      top: 14px;
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      border: 2px solid var(--border);
-      background: var(--surface-raised);
-    }
-
-    .job.current .job-dot {
-      border-color: var(--accent);
-      background: rgba(34, 211, 238, 0.2);
-      box-shadow: 0 0 12px rgba(34, 211, 238, 0.35);
-    }
-
-    .job.current .job-dot::after {
-      content: "";
-      position: absolute;
-      inset: 2px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    .job-card { overflow: hidden; }
 
     .job-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 16px;
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--border-subtle);
-      background: rgba(19, 28, 46, 0.45);
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
     }
 
     .job-role {
-      font-size: 11pt;
+      font-size: 12.5pt;
       font-weight: 600;
       color: var(--text);
     }
 
     .job-company {
-      margin-top: 4px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 9pt;
+      margin-top: 3px;
+      font-size: 11pt;
+      font-weight: 600;
       color: var(--accent);
     }
 
     .job-meta {
       flex-shrink: 0;
       text-align: right;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 7.5pt;
+      font-size: 10pt;
       color: var(--accent-dim);
       line-height: 1.5;
     }
 
     .job-meta .loc {
       display: block;
-      margin-top: 2px;
-      font-family: "DM Sans", sans-serif;
-      font-size: 8pt;
+      margin-top: 4px;
+      font-size: 10pt;
       color: var(--text-muted);
     }
 
-    .pill-running {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 6.5pt;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--success);
-      background: var(--success-dim);
-      border: 1px solid rgba(52, 211, 153, 0.3);
-    }
-
-    .job-body { padding: 14px 16px 16px; }
+    .job-body { padding: 10px 12px 10px; }
 
     .job-body ul { list-style: none; }
 
     .job-body li {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 7px;
-      font-size: 9pt;
-      line-height: 1.52;
-      color: var(--text-muted);
+      position: relative;
+      padding-left: 14px;
+      margin-bottom: 5px;
+      font-size: 10.25pt;
+      line-height: 1.48;
     }
 
     .job-body li:last-child { margin-bottom: 0; }
 
     .job-body li::before {
-      content: "▸";
-      flex-shrink: 0;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 8pt;
+      content: "•";
+      position: absolute;
+      left: 0;
       color: var(--accent);
-      margin-top: 1px;
+      font-weight: 700;
     }
 
     .metric { color: var(--accent); font-weight: 600; }
 
-    .stack-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 5px;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border-subtle);
+    .stack-line {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 8.75pt;
+      color: var(--text-muted);
+      line-height: 1.4;
     }
 
-    .stack-row .k8s-label:first-child { color: rgba(34, 211, 238, 0.8); }
+    .stack-line span {
+      color: var(--accent-dim);
+    }
 
-    /* ── Panels (talks, blogs, certs) ── */
     .two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 16px;
     }
 
-    .panel { overflow: hidden; }
-
     .panel-head {
-      padding: 8px 14px;
-      border-bottom: 1px solid var(--border-subtle);
-      background: rgba(19, 28, 46, 0.45);
-      font-family: "JetBrains Mono", monospace;
-      font-size: 7pt;
-      font-weight: 500;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 9pt;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.08em;
       color: var(--accent);
     }
 
-    .panel-body { padding: 12px 14px; }
+    .panel-body { padding: 10px 14px; }
 
     .panel-item {
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border-subtle);
-      background: rgba(6, 11, 20, 0.5);
-      margin-bottom: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0;
     }
 
-    .panel-item:last-child { margin-bottom: 0; }
+    .panel-item:last-child { border-bottom: none; }
 
     .panel-item .title {
-      font-size: 9pt;
+      font-size: 10.5pt;
       font-weight: 600;
       color: var(--text);
-      line-height: 1.35;
+      line-height: 1.45;
     }
 
     .panel-item .meta {
       margin-top: 4px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 7.5pt;
+      font-size: 9pt;
       color: var(--text-muted);
     }
 
     .panel-item .org {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 7pt;
+      display: inline;
+      font-size: 8.5pt;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       color: var(--warm);
-      margin-bottom: 4px;
-    }
-
-    .blog-item .title::before {
-      content: "→ ";
-      color: var(--accent);
+      margin-right: 8px;
     }
 
     .cred-item {
@@ -539,15 +450,13 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border-subtle);
-      background: rgba(6, 11, 20, 0.5);
-      margin-bottom: 8px;
-      font-size: 9pt;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0;
+      font-size: 10.5pt;
     }
 
-    .cred-item:last-child { margin-bottom: 0; }
+    .cred-item:last-child { border-bottom: none; }
 
     .cred-item .name {
       font-weight: 600;
@@ -556,27 +465,20 @@
     }
 
     .cred-item .issuer {
-      margin-top: 3px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 7.5pt;
+      margin-top: 4px;
+      font-size: 9pt;
       color: var(--text-muted);
     }
 
     .cred-item .date {
       flex-shrink: 0;
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 7pt;
+      font-size: 9pt;
       color: var(--accent);
-      background: rgba(34, 211, 238, 0.06);
-      border: 1px solid rgba(34, 211, 238, 0.2);
     }
 
     .cred-item .score {
       flex-shrink: 0;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 9pt;
+      font-size: 10.5pt;
       font-weight: 600;
       color: var(--accent);
     }
@@ -585,47 +487,41 @@
 <body>
 
   <!-- PAGE 1 -->
-  <div class="page">
+  <div class="page page-first">
     <header class="hero">
       <div class="hero-grid">
         <div>
-          <p class="hero-label">SRE · DevOps · Platform Engineering</p>
           <h1>Rajat Porwal</h1>
-          <p class="title">Cloud-native platform engineer</p>
+          <p class="title">SRE · DevOps · Platform Engineering</p>
           <p class="tagline">Building resilient cloud-native platforms with Kubernetes, GitOps, and automation.</p>
-          <div class="badges">
-            <span class="badge-live">Open to opportunities</span>
-            <span class="k8s-label">company=cloudera</span>
-            <span class="k8s-label">exp=10y+</span>
-          </div>
         </div>
         <div class="photo-wrap">
-          <img class="photo" src="images/rajat-porwal.jpg" alt="Rajat Porwal" />
+          <img class="photo" src="images/rajat-porwal-pdf.jpg" alt="Rajat Porwal" />
         </div>
       </div>
       <div class="contact-row">
-        <span class="contact-item">
-          <svg viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        <span class="contact-part primary">
+          <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
           +91 8800173343
         </span>
         <span class="contact-sep">·</span>
-        <span class="contact-item">
-          <svg viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        <span class="contact-part primary">
+          <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
           rajatporwal5@gmail.com
         </span>
         <span class="contact-sep">·</span>
-        <span class="contact-item">
-          <svg viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <span class="contact-part primary">
+          <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           Bengaluru, India
         </span>
         <span class="contact-sep">·</span>
-        <span class="contact-item">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        <span class="contact-part link">
+          <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6z"/><path d="M2 9h4v12H2z"/><path d="M4 6a2 2 0 100-4 2 2 0 000 4z"/></svg>
           linkedin.com/in/rporwal5
         </span>
         <span class="contact-sep">·</span>
-        <span class="contact-item">
-          <svg viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span class="contact-part link">
+          <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
           medium.com/@rajatporwal5
         </span>
       </div>
@@ -637,12 +533,11 @@
           <div class="section-label">About</div>
           <h2 class="section-title">Profile summary</h2>
         </div>
-        <div class="card summary-card">
+        <div class="card card-accent summary-card">
           <strong>10+ years</strong> experienced DevOps and Site Reliability Engineer proficient in containerization,
           Kubernetes, AWS cloud, monitoring, and infrastructure provisioning. CNCF speaker at KubeCon, with deep
           expertise in multi-cluster GitOps, progressive delivery, cloud cost optimization, and AI-augmented platform
-          engineering. Passionate about driving automation, improving system reliability, and sharing knowledge through
-          talks and technical writing.
+          engineering.
         </div>
       </section>
 
@@ -651,87 +546,42 @@
           <div class="section-label">Skills</div>
           <h2 class="section-title">Tools &amp; technologies</h2>
         </div>
-        <div class="skills-grid">
-          <div class="card skill-card">
-            <div class="skill-card-head">module.platform_cloud</div>
-            <div class="skill-card-body">
-              <span class="skill-tag primary">Kubernetes</span>
-              <span class="skill-tag primary">AWS</span>
-              <span class="skill-tag">Linux</span>
-              <span class="skill-tag">Docker</span>
+        <div class="card card-accent skills-block">
+          <div class="skills-col">
+            <div class="skill-group">
+              <span class="skill-category">Platform &amp; Cloud</span>
+              <span class="skill-list">Kubernetes, AWS, Linux, Docker</span>
+            </div>
+            <div class="skill-group">
+              <span class="skill-category">GitOps &amp; CI/CD</span>
+              <span class="skill-list">ArgoCD, FluxCD, Jenkins, GitHub Actions, GitLab CI, Spinnaker</span>
+            </div>
+            <div class="skill-group">
+              <span class="skill-category">Infrastructure as Code</span>
+              <span class="skill-list">Terraform, Crossplane, OpenTofu, Ansible, Helm, Kustomize</span>
+            </div>
+            <div class="skill-group">
+              <span class="skill-category">Platform Engineering</span>
+              <span class="skill-list">Istio, Karpenter, Keda, Kyverno, OPA, Kubefed, Kargo, Velero</span>
             </div>
           </div>
-          <div class="card skill-card">
-            <div class="skill-card-head">module.gitops_cicd</div>
-            <div class="skill-card-body">
-              <span class="skill-tag primary">ArgoCD</span>
-              <span class="skill-tag">FluxCD</span>
-              <span class="skill-tag">Jenkins</span>
-              <span class="skill-tag">GitHub Actions</span>
+          <div class="skills-col">
+            <div class="skill-group">
+              <span class="skill-category">Observability &amp; Security</span>
+              <span class="skill-list">Datadog, Splunk, Prometheus, Kibana, Prisma, Falco, Snyk</span>
             </div>
-          </div>
-          <div class="card skill-card">
-            <div class="skill-card-head">module.infrastructure_as_code</div>
-            <div class="skill-card-body">
-              <span class="skill-tag primary">Terraform</span>
-              <span class="skill-tag">Crossplane</span>
-              <span class="skill-tag">Ansible</span>
-              <span class="skill-tag">Helm</span>
+            <div class="skill-group">
+              <span class="skill-category">Scripting &amp; SCM</span>
+              <span class="skill-list">Python, Bash, GitHub, GitLab, SVN</span>
             </div>
-          </div>
-          <div class="card skill-card">
-            <div class="skill-card-head">module.platform_engineering</div>
-            <div class="skill-card-body">
-              <span class="skill-tag">Istio</span>
-              <span class="skill-tag">Karpenter</span>
-              <span class="skill-tag">Keda</span>
-              <span class="skill-tag">Kyverno</span>
-            </div>
-          </div>
-          <div class="card skill-card">
-            <div class="skill-card-head">module.observability_security</div>
-            <div class="skill-card-body">
-              <span class="skill-tag">Datadog</span>
-              <span class="skill-tag">Prometheus</span>
-              <span class="skill-tag">Splunk</span>
-              <span class="skill-tag">Falco</span>
-            </div>
-          </div>
-          <div class="card skill-card">
-            <div class="skill-card-head">module.scripting_scm</div>
-            <div class="skill-card-body">
-              <span class="skill-tag primary">Python</span>
-              <span class="skill-tag">Bash</span>
-              <span class="skill-tag">GitHub</span>
-              <span class="skill-tag">GitLab</span>
-            </div>
-          </div>
-          <div class="card skill-card skill-card-wide">
-            <div class="skill-card-head">module.ai_platform_automation</div>
-            <div class="skill-card-body">
-              <span class="skill-tag primary">Cursor</span>
-              <span class="skill-tag primary">GitHub Copilot</span>
-              <span class="skill-tag">LLM Integration</span>
-              <span class="skill-tag">Agentic AI</span>
-              <span class="skill-tag">AI-Assisted CI/CD</span>
+            <div class="skill-group">
+              <span class="skill-category">AI &amp; Automation</span>
+              <span class="skill-list">Cursor, GitHub Copilot, LLM Integration, Agentic AI, AI-Assisted CI/CD</span>
             </div>
           </div>
         </div>
       </section>
-    </main>
-  </div>
 
-  <!-- PAGE 2 · Cloudera + Expedia -->
-  <div class="page">
-    <div class="page-bar">
-      <div>
-        <div class="name">Rajat Porwal</div>
-        <div class="sub">SRE · DevOps · Platform Engineering</div>
-      </div>
-      <div class="meta">rajatporwal5@gmail.com · Bengaluru · linkedin.com/in/rporwal5</div>
-    </div>
-
-    <main class="content">
       <section class="section">
         <div class="section-head">
           <div class="section-label">Experience</div>
@@ -739,8 +589,7 @@
         </div>
         <div class="timeline">
           <article class="job current">
-            <div class="job-dot"></div>
-            <div class="card job-card">
+            <div class="card card-accent job-card">
               <div class="job-head">
                 <div>
                   <div class="job-role">Staff Site Reliability Engineer</div>
@@ -749,32 +598,18 @@
                 <div class="job-meta">
                   Jul 2024 — Present
                   <span class="loc">Bengaluru, India</span>
-                  <span class="pill-running">running</span>
                 </div>
               </div>
               <div class="job-body">
                 <ul>
                   <li>Own reliability and operational excellence for Cloudera's hybrid cloud-native compute platform, supporting secure data management and analytics workloads at scale.</li>
                   <li>Manage and optimize internal Kubernetes clusters and cloud infrastructure, driving automation for provisioning, upgrades, and day-2 operations.</li>
-                  <li>Integrate LLM and agentic AI workflows into CI/CD pipelines — intelligent validation, automated remediation, and AI-assisted release automation.</li>
-                  <li>Leverage AI-powered developer tools including Cursor and GitHub Copilot to accelerate IaC, pipeline development, and SRE runbooks while maintaining code quality and security standards.</li>
-                  <li>Build Infrastructure as Code workflows with Crossplane and GitHub Actions, enabling declarative cloud resource provisioning and automated CI/CD for platform delivery.</li>
-                  <li>Deliver automated self-serve service deployment for developers, increasing deployment productivity by <span class="metric">5x</span> through standardized templates, guardrails, and GitOps workflows.</li>
-                  <li>Implement ArgoCD notifications and observability integrations for real-time deployment visibility and GitOps-driven release tracking across environments.</li>
-                  <li>Design and operationalize an automated CVE remediation framework to detect, prioritize, and remediate container and dependency vulnerabilities.</li>
-                  <li>Partner with platform teams on resiliency, SLO observability, incident response, and cloud cost optimization through right-sizing and autoscaling.</li>
+                  <li>Integrate LLM and agentic AI workflows into CI/CD pipelines — intelligent validation, automated remediation, and AI-assisted release automation — to improve delivery velocity and reliability.</li>
+                  <li>Build Infrastructure as Code workflows with Crossplane and GitHub Actions (GHA), enabling declarative cloud resource provisioning and automated CI/CD pipelines for platform and infrastructure delivery.</li>
+                  <li>Deliver automated self-serve service deployment for developers, reducing manual platform intervention and increasing deployment productivity by <span class="metric">5x</span> through standardized templates, guardrails, and GitOps workflows.</li>
+                  <li>Design and operationalize an automated CVE remediation framework to detect, prioritize, and remediate container and dependency vulnerabilities across the software supply chain.</li>
                 </ul>
-                <div class="stack-row">
-                  <span class="k8s-label">stack</span>
-                  <span class="k8s-label">kubernetes</span>
-                  <span class="k8s-label">aws</span>
-                  <span class="k8s-label">crossplane</span>
-                  <span class="k8s-label">github-actions</span>
-                  <span class="k8s-label">argocd</span>
-                  <span class="k8s-label">terraform</span>
-                  <span class="k8s-label">gitops</span>
-                  <span class="k8s-label">cursor</span>
-                </div>
+                <p class="stack-line"><span>stack:</span> kubernetes · aws · crossplane · github-actions · argocd · terraform · gitops · python · llm · agentic-ai · cve-remediation · observability</p>
               </div>
             </div>
           </article>
@@ -783,26 +618,25 @@
     </main>
   </div>
 
-  <!-- PAGE 3 · Prior roles + Credentials -->
+  <!-- PAGE 2 · Recent experience -->
   <div class="page">
     <div class="page-bar">
       <div>
         <div class="name">Rajat Porwal</div>
-        <div class="sub">Experience &amp; Credentials</div>
+        <div class="sub">Professional experience</div>
       </div>
-      <div class="meta">medium.com/@rajatporwal5 · CNCF Speaker</div>
+      <div class="meta">rajatporwal5@gmail.com · Bengaluru · linkedin.com/in/rporwal5</div>
     </div>
 
     <main class="content">
       <section class="section">
         <div class="section-head">
           <div class="section-label">Experience</div>
-          <h2 class="section-title">Expedia Group</h2>
+          <h2 class="section-title">Recent roles</h2>
         </div>
         <div class="timeline">
           <article class="job">
-            <div class="job-dot"></div>
-            <div class="card job-card">
+            <div class="card card-accent job-card">
               <div class="job-head">
                 <div>
                   <div class="job-role">SDE III — Cloud &amp; DevOps</div>
@@ -818,23 +652,18 @@
                   <li>Led provisioning and optimization of Kubernetes clusters across multiple environments, ensuring scalability, reliability, and performance.</li>
                   <li>Pioneered multi-cluster deployment strategies using ArgoCD, Helm, and Kustomize for consistent rollouts across diverse K8s environments.</li>
                   <li>Designed progressive deployment strategies including canary, blue-green, and A/B testing for safe feature rollouts with minimal user impact.</li>
-                  <li>Reduced overall infrastructure cost by <span class="metric">40%</span> using Kubecost and Karpenter; achieved <span class="metric">40%</span> faster CI/CD through build optimization and caching.</li>
+                  <li>Reduced overall infrastructure cost by <span class="metric">40%</span> using Kubecost and Karpenter in Kubernetes-based environments.</li>
+                  <li>Achieved <span class="metric">40%</span> decrease in CI/CD pipeline execution times through build optimization, parallelization, and caching strategies.</li>
+                  <li>Engineered AWS infrastructure provisioning, reducing costs by <span class="metric">25%</span> via efficient resource allocation and reserved instance management.</li>
+                  <li>Implemented disaster recovery, backup/restore with Velero, and observability with logging, monitoring, and tracing for proactive issue detection.</li>
                 </ul>
+                <p class="stack-line"><span>stack:</span> aws · kubernetes · docker · fluxcd · argocd · jenkins · spinnaker · github-actions · helm · terraform · crossplane · datadog · splunk · kubefed · istio · karpenter · keda · vault · velero · prisma-cloud · kubecost</p>
               </div>
             </div>
           </article>
-        </div>
-      </section>
 
-      <section class="section">
-        <div class="section-head">
-          <div class="section-label">Experience</div>
-          <h2 class="section-title">Earlier roles</h2>
-        </div>
-        <div class="timeline">
           <article class="job">
-            <div class="job-dot"></div>
-            <div class="card job-card">
+            <div class="card card-accent job-card">
               <div class="job-head">
                 <div>
                   <div class="job-role">Senior DevOps Engineer</div>
@@ -847,17 +676,40 @@
               </div>
               <div class="job-body">
                 <ul>
-                  <li>Created Kubernetes clusters using Kubeadm on-premises and EKS on AWS; managed pods, deployments, services, ingress, and health checks.</li>
-                  <li>Automated configuration management with Ansible; provisioned AWS infrastructure (VPC, EC2, RDS, S3, EKS, IAM).</li>
-                  <li>Built Docker containers and maintained fully automated CI/CD pipelines using Jenkins.</li>
+                  <li>Created Kubernetes clusters using Kubeadm on-premises and EKS on AWS, managing pods, deployments, services, ingress, and health checks.</li>
+                  <li>Built and deployed Docker containers with deep knowledge of networking drivers and container lifecycle management.</li>
+                  <li>Automated configuration management with Ansible for application deployment, updates, and repetitive operational tasks.</li>
+                  <li>Provisioned and maintained AWS infrastructure including VPC, EC2, ASG, RDS, S3, EBS, Route53, ELB, IAM, and EKS.</li>
+                  <li>Created and maintained fully automated CI/CD pipelines using Jenkins with extensive troubleshooting experience.</li>
                 </ul>
+                <p class="stack-line"><span>stack:</span> docker · kubernetes · helm · git · ansible · openstack · jenkins · prometheus · kibana · esxi · aws · terraform</p>
               </div>
             </div>
           </article>
+        </div>
+      </section>
+    </main>
+  </div>
 
+  <!-- PAGE 3 · Earlier roles + Credentials -->
+  <div class="page">
+    <div class="page-bar">
+      <div>
+        <div class="name">Rajat Porwal</div>
+        <div class="sub">Experience &amp; credentials</div>
+      </div>
+      <div class="meta">medium.com/@rajatporwal5 · CNCF Speaker</div>
+    </div>
+
+    <main class="content">
+      <section class="section">
+        <div class="section-head">
+          <div class="section-label">Experience</div>
+          <h2 class="section-title">Earlier roles</h2>
+        </div>
+        <div class="timeline">
           <article class="job">
-            <div class="job-dot"></div>
-            <div class="card job-card">
+            <div class="card card-accent job-card">
               <div class="job-head">
                 <div>
                   <div class="job-role">DevOps Engineer</div>
@@ -870,10 +722,14 @@
               </div>
               <div class="job-body">
                 <ul>
-                  <li>Built enterprise-grade CI/CD pipelines using Jenkins; containerized Java applications with Docker.</li>
-                  <li>Integrated SonarQube for code quality; configured Nexus Artifactory for artifact and image management.</li>
+                  <li>Built enterprise-grade CI/CD pipelines for automated deployment using Jenkins master-slave architecture.</li>
+                  <li>Containerized Java applications with Docker, managing images and application lifecycle.</li>
+                  <li>Integrated SonarQube in Jenkins pipelines for automated code quality checks during builds.</li>
+                  <li>Configured Nexus Artifactory for centralized artifact and Docker image repository management.</li>
+                  <li>Managed build and release baselines, code merges, and branching in Subversion and Git.</li>
                   <li>Implemented monitoring with Zabbix and Prometheus; automated tasks with Bash scripting and CRON jobs.</li>
                 </ul>
+                <p class="stack-line"><span>stack:</span> jenkins · ansible · docker · weblogic · maven · ant · linux · sonarqube · nexus · git · svn · zabbix</p>
               </div>
             </div>
           </article>
@@ -886,13 +742,11 @@
             <div class="panel-head">Speaking · Conference talks</div>
             <div class="panel-body">
               <div class="panel-item">
-                <div class="org">CNCF</div>
-                <div class="title">Multi-tenancy with ArgoCD</div>
+                <div class="title"><span class="org">CNCF</span>Multi-tenancy with ArgoCD</div>
                 <div class="meta">KubeCon Europe '24</div>
               </div>
               <div class="panel-item">
-                <div class="org">DevOpsDays</div>
-                <div class="title">Navigating Cloud Scaling and Service Mesh Bottlenecks</div>
+                <div class="title"><span class="org">DevOpsDays</span>Navigating Cloud Scaling and Service Mesh Bottlenecks</div>
                 <div class="meta">DevOpsDays Bengaluru '23</div>
               </div>
             </div>
